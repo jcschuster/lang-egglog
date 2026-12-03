@@ -45,7 +45,7 @@ Program(List("(",Callee,Unit("(",")"),Wildcard,Bool,Bool,Atom,Atom,")"))
 
 ==>
 
-Program(List("(",CommandKeyword,Atom,Unit("(",")"),Atom,Option,List("(",Callee,Atom,Atom,")"),Option,Option,")"))
+Program(List("(",CommandKeyword,Atom,Unit("(",")"),Type,Option,List("(",Callee,Atom,Atom,")"),Option,Option,")"))
 
 # An atom runs to whitespace, semicolon or a paren
 
