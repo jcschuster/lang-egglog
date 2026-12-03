@@ -8,6 +8,7 @@ export const egglogHighlighting: NodePropSource = styleTags({
   Option: t.attributeName,
   Callee: t.function(t.variableName),
   Atom: t.variableName,
+  Type: t.typeName,
   Wildcard: t.special(t.variableName),
   Bool: t.bool,
   Integer: t.integer,

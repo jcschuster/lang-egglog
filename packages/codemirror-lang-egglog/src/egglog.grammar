@@ -8,7 +8,24 @@
 
 // Commands only stand at top level and schedules only nested, which tells the two
 // meanings of `run` apart.
-TopList[@name=List] { "(" topHead form* ")" }
+TopList[@name=List] { "(" (topHead form* | SchemaKeyword schema? | DatatypeKeyword (form variant*)?) ")" }
+
+// The sorts of `(function name (input*) output option*)`, of `constructor` alike and of
+// `(relation name (input*))` are types, not calls; anything else there still parses.
+schema { form (inputs (type form*)?)? }
+
+inputs { Signature | Unit | value | Atom }
+
+Signature[@name=List] { "(" type+ ")" }
+
+// `(datatype name (Variant type* option*)*)`.
+variant { Variant | Unit | value | Atom }
+
+Variant[@name=List] { "(" (nestedHead | nonAtom) type* ")" }
+
+type { Type | nonAtom }
+
+Type { word | keyword }
 
 List { "(" (nestedHead form* | nonAtom form*) ")" }
 
@@ -32,12 +49,9 @@ Atom { word | keyword }
 TopCommandKeyword[@name=CommandKeyword] {
   @specialize<word, "birewrite"> |
   @specialize<word, "check"> |
-  @specialize<word, "constructor"> |
-  @specialize<word, "datatype"> |
   @specialize<word, "datatype*"> |
   @specialize<word, "extract"> |
   @specialize<word, "fail"> |
-  @specialize<word, "function"> |
   @specialize<word, "include"> |
   @specialize<word, "input"> |
   @specialize<word, "output"> |
@@ -48,7 +62,6 @@ TopCommandKeyword[@name=CommandKeyword] {
   @specialize<word, "prove"> |
   @specialize<word, "prove-exists"> |
   @specialize<word, "push"> |
-  @specialize<word, "relation"> |
   @specialize<word, "rewrite"> |
   @specialize<word, "rule"> |
   @specialize<word, "ruleset"> |
@@ -56,6 +69,16 @@ TopCommandKeyword[@name=CommandKeyword] {
   @specialize<word, "run-schedule"> |
   @specialize<word, "sort"> |
   @specialize<word, "unstable-combined-ruleset">
+}
+
+SchemaKeyword[@name=CommandKeyword] {
+  @specialize<word, "function"> |
+  @specialize<word, "constructor"> |
+  @specialize<word, "relation">
+}
+
+DatatypeKeyword[@name=CommandKeyword] {
+  @specialize<word, "datatype">
 }
 
 NestedCommandKeyword[@name=CommandKeyword] {

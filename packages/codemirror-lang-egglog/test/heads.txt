@@ -53,3 +53,31 @@ Program(List("(",Callee,Atom,")"),List("(",Callee,Integer,List("(",Callee,Atom,"
 ==>
 
 Program(List("(",CommandKeyword,List("(",List("(",Callee,Atom,")"),")"),List("(",List("(",Integer,Integer,")"),")"),")"))
+
+# Sorts in signatures are types
+
+(function f (i64 i64 i64) i64 :merge (max old new))
+(constructor Add (Math Math) Math :cost 2)
+(relation path (i64 i64))
+(datatype Math (Num i64) (Add Math Math :cost 2) (Nil :unextractable))
+
+==>
+
+Program(
+  List("(",CommandKeyword,Atom,List("(",Type,Type,Type,")"),Type,Option,List("(",Callee,Atom,Atom,")"),")"),
+  List("(",CommandKeyword,Atom,List("(",Type,Type,")"),Type,Option,Integer,")"),
+  List("(",CommandKeyword,Atom,List("(",Type,Type,")"),")"),
+  List("(",CommandKeyword,Atom,List("(",Callee,Type,")"),List("(",Callee,Type,Type,Option,Integer,")"),List("(",Callee,Option,")"),")"))
+
+# A malformed signature still parses
+
+(function f i64 (g x))
+(relation r ())
+(datatype)
+
+==>
+
+Program(
+  List("(",CommandKeyword,Atom,Atom,List("(",Callee,Atom,")"),")"),
+  List("(",CommandKeyword,Atom,Unit("(",")"),")"),
+  List("(",CommandKeyword,")"))

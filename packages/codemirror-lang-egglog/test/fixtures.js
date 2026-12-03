@@ -30,6 +30,7 @@ describe("highlighting", () => {
     {tag: t.attributeName, class: "option"},
     {tag: t.function(t.variableName), class: "callee"},
     {tag: t.variableName, class: "atom"},
+    {tag: t.typeName, class: "type"},
     {tag: t.special(t.variableName), class: "wildcard"},
     {tag: t.bool, class: "bool"},
     {tag: t.integer, class: "integer"},
@@ -48,13 +49,13 @@ describe("highlighting", () => {
     return result
   }
 
-  const sample = '; note\n(rule ((= e (f _ 1 2.5 true "s" ()))) ((let x e)) :name "r")\n(run-schedule (saturate (run)))'
+  const sample = '; note\n(rule ((= e (f _ 1 2.5 true "s" ()))) ((let x e)) :name "r")\n(run-schedule (saturate (run)))\n(relation p (i64))'
 
   it("tells every node kind apart", () => {
     const expected = {
       "; note": "comment", "(": "paren", rule: "command", "=": "callee", e: "atom", f: "callee", _: "wildcard",
       1: "integer", 2.5: "float", true: "bool", '"s"': "string", let: "action", x: "atom", ":name": "option",
-      "run-schedule": "command", saturate: "schedule", run: "schedule",
+      "run-schedule": "command", saturate: "schedule", run: "schedule", i64: "type",
     }
     const c = classes(sample)
     assert.deepStrictEqual(Object.fromEntries(Object.keys(expected).map(key => [key, c[key]])), expected)

@@ -28,6 +28,10 @@ recorded in `package.json` under `egglog.version`: currently egglog 3.0.0.
   are still marked `CommandKeyword`, although egglog reads them as function calls there.
 - Atoms are classified as egglog classifies them: `true`/`false`, then `i64`, then `NaN`,
   `inf`, `-inf` and finite `f64` (an integer outside `i64` is a `Float`, `1e999` an `Atom`).
+- The sorts in `function`, `constructor` and `relation` signatures and in `datatype`
+  variants are `Type`, highlighted as type names: in `(function f (i64 i64) i64 ...)`
+  all three `i64` are, not the first as a `Callee`. Sorts in `sort` and `datatype*` are
+  not marked.
 - Nothing about types, arity or option placement is checked: `(rule 1)` parses.
 
 ## Generated and hand-written
@@ -47,5 +51,5 @@ Hand-written:
 ## Nodes
 
 `List`, `Unit` (`()`), `CommandKeyword`, `ActionKeyword`, `ScheduleKeyword`, `Callee`
-(any other head), `Atom`, `Option` (`:`-atoms), `Wildcard` (`_`), `Bool`, `Integer`,
-`Float`, `String`, `LineComment`, and the tokens `"("` and `")"`.
+(any other head), `Atom`, `Type` (a sort in a signature), `Option` (`:`-atoms), `Wildcard`
+(`_`), `Bool`, `Integer`, `Float`, `String`, `LineComment`, and the tokens `"("` and `")"`.
